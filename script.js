@@ -50,7 +50,7 @@
     const d = Object.fromEntries(new FormData(form));
     const subject = `${d.formule} – ${d.nom}`;
     const body = [`Nom : ${d.nom}`, `E-mail : ${d.email}`, `Formule : ${d.formule}`, `Joueur : ${d.joueur}`, '', d.message || ''].join('\n');
-    window.location.href = `mailto:atp15@hotmail.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:contact@atp15.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     msg.textContent = 'Votre messagerie s’ouvre avec la demande préremplie : il ne reste qu’à envoyer !';
   });
 })();
