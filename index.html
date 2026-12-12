@@ -34,6 +34,7 @@
       <nav id="menu" class="menu" aria-label="Navigation principale">
         <a href="#club">Le club</a>
         <a href="#cours">Les cours</a>
+        <a href="#planning">Planning</a>
         <a href="#stages">Stages</a>
         <a href="#acces">Accès</a>
         <a href="#faq">Questions</a>
@@ -134,6 +135,32 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- PLANNING -->
+    <section class="sec sec--cream" id="planning">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Planning</p>
+          <h2>Trouvez le bon créneau</h2>
+          <p>Indiquez l'âge de votre enfant : ses créneaux s'allument. Un horaire vous arrangerait mieux ? Proposez-le : <strong>dès 4 familles intéressées</strong> pour la même tranche d'âge, le créneau ouvre.</p>
+        </div>
+        <div class="tt-bar">
+          <label class="tt-age">Âge du joueur
+            <select id="age"><option value="">Choisir…</option></select>
+          </label>
+          <ul class="tt-legend" aria-label="Légende">
+            <li><i class="lg lg--open"></i>Ouvert</li>
+            <li><i class="lg lg--full"></i>Complet</li>
+            <li><i class="lg lg--voted"></i>Ouvert à la demande</li>
+            <li><i class="lg lg--propose"></i>À proposer</li>
+          </ul>
+        </div>
+        <p class="tt-info" role="status" aria-live="polite"></p>
+        <p class="tt-demo" hidden>Aperçu : planning d'exemple, les propositions restent sur cet appareil.</p>
+        <div class="tt-tabs" role="group" aria-label="Jour" hidden></div>
+        <div class="tt-wrap"><div class="tt"></div></div>
       </div>
     </section>
 
@@ -272,6 +299,22 @@
     </div>
   </footer>
 
+  <dialog id="propose" class="dlg" aria-labelledby="dlg-t">
+    <form method="dialog" novalidate>
+      <button type="button" class="dlg-x" data-close aria-label="Fermer">×</button>
+      <p class="eyebrow">Proposer un créneau</p>
+      <h3 id="dlg-t" class="dlg-slot"></h3>
+      <p class="dlg-count"></p>
+      <label>Votre prénom<input name="nom" autocomplete="given-name" required /></label>
+      <label>Votre e-mail<input name="email" type="email" autocomplete="email" required /></label>
+      <input type="hidden" name="age" />
+      <p class="dlg-note">Votre e-mail sert uniquement à vous prévenir quand le créneau ouvre. Il n'est pas affiché sur le site.</p>
+      <button class="btn" type="submit">Je suis intéressé(e)</button>
+      <p class="dlg-msg" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
   <script src="script.js"></script>
+  <script src="planning.js"></script>
 </body>
 </html>
