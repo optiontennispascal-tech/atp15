@@ -202,7 +202,7 @@ address { font-style: normal; font-size: 1.25rem; font-weight: 600; margin-botto
 /* Stages */
 .stage { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .stage__txt > p { color: var(--muted); font-size: 1.05rem; }
-.seasons { list-style: none; padding: 0; margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* old */ .seasons { list-style: none; padding: 0; margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .seasons li { padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 600; font-size: 0.92rem; }
 .seasons .is-next { background: var(--clay); border-color: var(--clay); color: #fff; }
 .next { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
@@ -212,3 +212,16 @@ address { font-style: normal; font-size: 1.25rem; font-weight: 600; margin-botto
 .next__dates { font-weight: 700; color: var(--clay-dark); }
 .next__body p:not(.next__dates) { color: var(--muted); }
 @media (max-width: 960px) { .stage { grid-template-columns: 1fr; } .people--single { grid-template-columns: 1fr; } }
+
+.cal__t { font-family: var(--sans); font-size: 1rem; margin: 1.6rem 0 0.8rem; }
+.cal__t small { font-weight: 500; color: var(--muted); }
+.cal { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.cal li { display: flex; flex-direction: column; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.cal li span { color: var(--muted); font-size: 0.9rem; }
+.cal .is-next { background: var(--clay); border-color: var(--clay); color: #fff; }
+.cal .is-next span { color: rgba(255,255,255,0.85); }
+.next__info { list-style: none; padding: 0; margin: 0.4rem 0 1.1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.next__info li { display: flex; flex-direction: column; background: var(--clay-soft); border-radius: 12px; padding: 0.6rem 0.8rem; }
+.next__info span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--clay-dark); font-weight: 700; }
+.next__info strong { font-size: 1.1rem; }
+@media (max-width: 420px) { .cal { grid-template-columns: 1fr; } }
