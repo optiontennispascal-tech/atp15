@@ -40,7 +40,7 @@
 
   // Retire l'écran d'accueil une fois joué
   const intro = document.querySelector('.intro');
-  if (intro) intro.addEventListener('animationend', e => { if (e.animationName === 'introOut') intro.remove(); });
+  if (intro) intro.addEventListener('animationend', e => { if (e.animationName === 'courtDive') intro.remove(); });
 
   // Liens « S'inscrire / Réserver » : présélectionne la formule
   const form = document.getElementById('form');
