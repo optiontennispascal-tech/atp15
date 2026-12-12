@@ -22,12 +22,25 @@
   // Apparition au défilement
   const items = document.querySelectorAll('.club__pic, .club__txt, .course, .stage > *, .gallery .photo, .access > *, .qa, .contact > *');
   items.forEach(el => el.classList.add('reveal'));
+  // Cascade : les éléments voisins arrivent l'un après l'autre
+  items.forEach(el => {
+    const sib = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+    el.style.setProperty('--rd', `${Math.min(sib.indexOf(el), 5) * 0.09}s`);
+  });
+  // Titres : un trait jaune balle se dessine sous le texte
+  const heads = document.querySelectorAll('main h2');
+  heads.forEach(h => h.classList.add('draw'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
     }), { threshold: 0.12 });
     items.forEach(el => io.observe(el));
-  } else items.forEach(el => el.classList.add('is-in'));
+    heads.forEach(el => io.observe(el));
+  } else [...items, ...heads].forEach(el => el.classList.add('is-in'));
+
+  // Retire l'écran d'accueil une fois joué
+  const intro = document.querySelector('.intro');
+  if (intro) intro.addEventListener('animationend', e => { if (e.animationName === 'introOut') intro.remove(); });
 
   // Liens « S'inscrire / Réserver » : présélectionne la formule
   const form = document.getElementById('form');

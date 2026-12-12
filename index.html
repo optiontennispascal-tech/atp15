@@ -22,6 +22,16 @@
   </script>
 </head>
 <body>
+  <script>try{if(sessionStorage.getItem('atp15-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('no-intro')}else{sessionStorage.setItem('atp15-intro','1');document.documentElement.classList.add('intro-on')}}catch(e){document.documentElement.classList.add('no-intro')}</script>
+  <div class="intro" aria-hidden="true">
+    <div class="intro__stage">
+      <span class="intro__ball"></span>
+      <img class="intro__logo" src="img/logo.png" alt="" width="120" height="120" />
+    </div>
+    <p class="intro__name">ATP 15</p>
+    <p class="intro__sub">Association Tennis Paris XV<sup>e</sup></p>
+    <span class="intro__line"></span>
+  </div>
   <a class="skip" href="#contenu">Aller au contenu</a>
 
   <header class="top" id="top">

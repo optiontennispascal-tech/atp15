@@ -225,3 +225,70 @@ address { font-style: normal; font-size: 1.25rem; font-weight: 600; margin-botto
 .next__info span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--clay-dark); font-weight: 700; }
 .next__info strong { font-size: 1.1rem; }
 @media (max-width: 420px) { .cal { grid-template-columns: 1fr; } }
+
+/* ================= Animations ================= */
+/* Écran d'accueil : la balle tombe sur la terre battue, rebondit, puis le logo apparaît */
+.intro { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: .3rem; background: var(--cream); animation: introOut .8s cubic-bezier(.76,0,.24,1) 2.3s forwards; }
+.no-intro .intro { display: none; }
+.intro__stage { position: relative; display: grid; place-items: center; width: 130px; height: 130px; }
+.intro__stage::after { content: ""; position: absolute; left: 50%; top: 88px; width: 64px; height: 12px; margin-left: -32px; border-radius: 50%; background: rgba(163, 54, 30, .35); filter: blur(2px); animation: ballShadow 1.25s cubic-bezier(.33,0,.67,1) both, ballOut .3s ease-in 1.25s forwards; }
+.intro__stage > * { grid-area: 1 / 1; }
+.intro__ball { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6f87a, var(--ball) 55%, #c5c81a); box-shadow: inset -4px -6px 10px rgba(0,0,0,.12); position: relative; overflow: hidden; animation: ballDrop 1.25s cubic-bezier(.33,0,.67,1) both, ballOut .3s ease-in 1.25s forwards; }
+.intro__ball::before, .intro__ball::after { content: ""; position: absolute; width: 54px; height: 54px; border-radius: 50%; border: 3px solid rgba(255,255,255,.9); top: 0; }
+.intro__ball::before { left: -38px; }
+.intro__ball::after { right: -38px; }
+.intro__logo { width: 120px; height: 120px; border-radius: 50%; box-shadow: var(--shadow); opacity: 0; animation: logoIn .6s cubic-bezier(.2,1.4,.4,1) 1.3s forwards; }
+.intro__name { margin: .8rem 0 0; font-family: var(--serif); font-size: clamp(2.4rem, 6vw, 3.4rem); font-weight: 600; color: var(--ink); line-height: 1; opacity: 0; animation: fadeUp .6s ease 1.5s forwards; }
+.intro__sub { margin: 0; color: var(--muted); font-size: .95rem; letter-spacing: .04em; opacity: 0; animation: fadeUp .6s ease 1.65s forwards; }
+.intro__line { display: block; width: 0; height: 3px; margin-top: .9rem; border-radius: 3px; background: var(--clay); animation: lineGrow .6s ease 1.75s forwards; }
+@keyframes ballDrop {
+  0% { transform: translateY(-62vh); }
+  38% { transform: translateY(0) scale(1.18, .82); }
+  52% { transform: translateY(-130px) scale(.96, 1.04); }
+  68% { transform: translateY(0) scale(1.1, .9); }
+  80% { transform: translateY(-46px); }
+  92% { transform: translateY(0) scale(1.04, .96); }
+  100% { transform: translateY(0); }
+}
+@keyframes ballShadow {
+  0% { transform: scale(.1); opacity: 0; }
+  38% { transform: scale(1.1); opacity: 1; }
+  52% { transform: scale(.5); opacity: .5; }
+  68% { transform: scale(1); opacity: 1; }
+  80% { transform: scale(.75); opacity: .7; }
+  92%, 100% { transform: scale(1); opacity: 1; }
+}
+@keyframes ballOut { to { transform: scale(0); opacity: 0; } }
+@keyframes logoIn { from { opacity: 0; transform: scale(.3) rotate(-30deg); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes lineGrow { to { width: 120px; } }
+@keyframes courtIn { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes introOut { to { transform: translateY(-100%); visibility: hidden; } }
+
+/* Arrivée du héro, juste après l'écran d'accueil */
+:root { --start: .15s; }
+:root.intro-on { --start: 2.75s; }
+.hero__txt > * { animation: heroRise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--start) + var(--i, 0) * .12s); }
+.hero__txt > :nth-child(2) { --i: 1; } .hero__txt > :nth-child(3) { --i: 2; } .hero__txt > :nth-child(4) { --i: 3; } .hero__txt > :nth-child(5) { --i: 4; }
+.hero__pic { animation: picReveal 1.2s cubic-bezier(.7,0,.2,1) both; animation-delay: calc(var(--start) + .1s); }
+.hero__pic > img { animation: kenBurns 16s ease-out both; animation-delay: calc(var(--start) + .1s); }
+.hero__badge { animation: badgePop .7s cubic-bezier(.2,1.4,.4,1) both; animation-delay: calc(var(--start) + 1s); }
+@keyframes heroRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes picReveal { from { clip-path: inset(100% 0 0 0 round 28px); } to { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes kenBurns { from { transform: scale(1.18); } to { transform: scale(1); } }
+@keyframes badgePop { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
+
+/* Défilement : apparitions en cascade + légère profondeur au survol */
+.reveal { transition-delay: var(--rd, 0s); }
+.course, .gallery .photo { transition: transform .35s ease, box-shadow .35s ease, opacity .7s ease; }
+.course:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.gallery .photo img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.gallery .photo:hover img { transform: scale(1.06); }
+h2.draw { width: fit-content; background-image: linear-gradient(var(--ball), var(--ball)); background-repeat: no-repeat; background-size: 0 .28em; background-position: 0 88%; transition: background-size 1s cubic-bezier(.2,.7,.2,1) .2s; }
+h2.draw.is-in { background-size: 100% .28em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .hero__txt > *, .hero__pic, .hero__pic > img, .hero__badge { animation: none; }
+  h2.draw { background-size: 100% .28em; transition: none; }
+}
