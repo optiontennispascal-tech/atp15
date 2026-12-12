@@ -20,7 +20,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   // Apparition au défilement
-  const items = document.querySelectorAll('.club__pic, .club__txt, .course, .gallery .photo, .access > *, .qa, .contact > *');
+  const items = document.querySelectorAll('.club__pic, .club__txt, .course, .stage > *, .gallery .photo, .access > *, .qa, .contact > *');
   items.forEach(el => el.classList.add('reveal'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(en => {
